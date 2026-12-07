@@ -1,0 +1,73 @@
+body
+{
+    background-color: white;
+
+    font-family: Arial;
+
+    background-repeat: no-repeat;
+
+    background-size: cover;
+
+    background-position: center center;
+}
+
+h1
+{
+    color: red;
+
+    text-align: center;
+
+    font-family: Georgia;
+
+    font-size: 35px;
+}
+
+h2
+{
+    color: blue;
+
+    text-align: right;
+
+    background-color: aquamarine;
+
+    font-family: Arial;
+
+    font-size: 25px;
+}
+
+h3
+{
+    color: black;
+
+    text-align: center;
+
+    background-color: aliceblue;
+
+    font-family: Verdana;
+
+    font-size: 22px;
+}
+
+p
+{
+    color: black;
+
+    background-color: lightblue;
+
+    text-align: center;
+
+    font-family: Arial;
+
+    font-size: 18px;
+}
+
+img
+{
+
+
+    width: 300px;
+
+    height: 200px;
+
+    background-image: center center;
+}
