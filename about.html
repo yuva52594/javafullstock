@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Music School</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .about-page {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            position: relative;
+        }
+
+        .yellow {
+            width: 50%;
+            height: 100vh;
+            background: #fff01f;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .yellow h1 {
+            font-size: 100px;
+            font-weight: bold;
+            color: #151923;
+            white-space: nowrap;
+            margin-left: 110px;
+        }
+
+        .image-area {
+            width: 50%;
+            height: 100vh;
+            background-image: url("https://images.unsplash.com/photo-1769097542113-49f995910fc5?auto=format&fit=crop&fm=jpg&q=80&w=1600");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .logo {
+            position: absolute;
+            top: 15px;
+            left: 25px;
+            color: white;
+            font-size: 55px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .menu {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            z-index: 10;
+        }
+
+        .menu a {
+            color: black;
+            background: white;
+            text-decoration: none;
+            padding: 7px 10px;
+            margin-left: 5px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .about-content {
+            width: 100%;
+            min-height: 600px;
+            background: #f1f3f7;
+            display: flex;
+            align-items: center;
+            padding: 100px 20%;
+            gap: 12px;
+        }
+
+        .about-content img {
+            width: 50%;
+            height: 440px;
+            object-fit: cover;
+        }
+
+        .about-text {
+            width: 50%;
+            padding-left: 0;
+            color: #202429;
+        }
+
+        .about-text h2 {
+            font-size: 46px;
+            line-height: 1.05;
+            margin-bottom: 110px;
+        }
+
+        .about-text p {
+            font-size: 15px;
+            line-height: 1.2;
+            font-weight: bold;
+        }
+
+        @media (max-width: 700px) {
+            .about-content {
+                flex-direction: column;
+                padding: 50px 20px;
+            }
+
+            .about-content img,
+            .about-text {
+                width: 100%;
+            }
+
+            .about-text h2 {
+                font-size: 35px;
+                margin-bottom: 30px;
+            }
+        }
+
+        .music-way {
+            width: 100%;
+            height: 850px;
+            position: relative;
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+                url("hip hop tamizha.jpg");
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .music-way-content {
+            position: absolute;
+            right: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40%;
+        }
+
+        .music-way-content h2 {
+            font-size: 52px;
+            line-height: 0.95;
+            margin-bottom: 45px;
+        }
+
+        .music-way-content p {
+            font-size: 15px;
+            font-weight: bold;
+            line-height: 1.2;
+            max-width: 360px;
+        }
+
+        @media (max-width: 700px) {
+            .music-way-content {
+                width: 80%;
+                right: 10%;
+            }
+
+            .music-way-content h2 {
+                font-size: 40px;
+            }
+        }
+
+        .faces-section {
+            width: 100%;
+            height: 365px;
+            background: #ef5cf5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .faces-section h1 {
+            color: #151923;
+            font-size: 110px;
+            line-height: 0.9;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        
+        .mentors-section {
+            width: 100%;
+            background: #ef5cf5;
+            padding: 35px 27px 70px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            color: #151923;
+        }
+
+        .mentor-card {
+            text-align: center;
+        }
+
+        .mentor-card h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .mentor-card .role {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .mentor-card img {
+            width: 100%;
+            height: 325px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .mentor-card p {
+            max-width: 230px;
+            margin: auto;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 700px) {
+            .mentors-section {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .mentor-card img {
+                height: 400px;
+            }
+        }
+
+        .footer {
+            width: 100%;
+            min-height: 330px;
+            background: #fff01f;
+            color: #151923;
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            padding: 40px 25px 30px;
+        }
+
+        .footer-logo {font-size: 95px; font-weight: bold; line-height: 0.8;}
+
+        .footer-contact {
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.2;
+            margin-left: 180px;
+        }
+
+        .footer-contact p {
+            margin: 0 0 28px;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: 150px 120px;
+            column-gap: 25px;
+            row-gap: 22px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .footer-links a {color: #151923; text-decoration: underline;}
+
+        .footer-copy {
+            position: absolute;
+            right: 25px;
+            bottom: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.2;
+            width: 285px;
+        }
+
+        @media (max-width: 700px) {
+            .footer {
+                min-height: 500px;
+                display: block;
+                padding: 40px 20px;
+            }
+
+            .footer-logo {font-size: 75px; margin-bottom: 50px;}
+
+            .footer-contact {margin-left: 0; margin-bottom: 45px;}
+
+            .footer-links {grid-template-columns: 1fr 1fr; gap: 20px;}
+
+            .footer-copy {position: static; margin-top: 50px; width: 100%;}
+        }
+    </style>
+</head>
+
+<body>
+    <div class="about-page">
+        <div class="logo">
+            fh.
+        </div>
+
+        <div class="menu">
+            <a href="about.html">ABOUT</a>
+            <a href="index.html">PROGRAMS</a>
+            <a href="pricing.html">PLANS & PRICING</a>
+            <a href="contact.html">CONTACT</a>
+        </div>
+
+        <div class="yellow">
+            <h1>PLAY ON</h1>
+        </div>
+
+        <div class="image-area"></div>
+    </div>
+
+    <section class="about-content">
+        <img src="music 2.jpg" alt="Musician playing bass guitar">
+
+        <div class="about-text">
+            <h2>Founded on a<br>Passion for Sound</h2>
+
+            <p>
+                Forza Harmonia was born from a desire to create a new
+                kind of music school - one that breaks down the rigid
+                barriers of traditional music education. Our founder,
+                Elian Cordova, envisioned a place where curiosity is
+                the curriculum and every student's unique perspective
+                is celebrated. Here, we don't just create musicians;
+                we cultivate artists.
+            </p>
+        </div>
+    </section>
+
+    <section class="music-way">
+        <div class="music-way-content">
+            <h2>
+                Your Music,<br>
+                Your Way
+            </h2>
+
+            <p>
+                We operate on a core belief: there is no single
+                "right" way to learn music. Our philosophy
+                blends foundational skills with creative
+                exploration, ensuring students are technically
+                proficient and artistically expressive. We tailor
+                our approach to each individual's goals,
+                learning style, and musical taste.
+            </p>
+        </div>
+    </section>
+
+    <section class="faces-section">
+        <h1>
+            The Faces Behind<br>
+            the Music
+        </h1>
+    </section>
+
+    <section class="mentors-section">
+        <div class="mentor-card">
+            <h3>A.R. RAHMAN</h3>
+            <div class="role">Composer & Music Mentor</div>
+            <img src="AR.jpg" alt="A.R. Rahman">
+
+            <p>
+                An internationally acclaimed composer who
+                has shaped Indian music through innovation,
+                melody, and powerful musical storytelling.
+            </p>
+        </div>
+
+        <div class="mentor-card">
+            <h3>ANIRUDH RAVICHANDER</h3>
+            <div class="role">Composer & Production Mentor</div>
+            <img src="ANI.jpg" alt="Anirudh Ravichander">
+
+            <p>
+                A leading Tamil composer known for his
+                energetic sound, modern production style,
+                and memorable film music.
+            </p>
+        </div>
+
+        <div class="mentor-card">
+            <h3>SHAKTHISREE GOPALAN</h3>
+            <div class="role">Singer & Vocal Mentor</div>
+            <img src="SHAKTHI.jpg" alt="Shakthisree Gopalan">
+
+            <p>
+                A versatile singer and composer known for
+                her expressive vocals and unique approach
+                to contemporary Indian music.
+            </p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-logo">
+            fh.
+        </div>
+
+        <div class="footer-contact">
+            <p>
+                500 Terry Francine St,<br>
+                San Francisco, CA 94158
+            </p>
+
+            <p>123-456-7890</p>
+            <p>info@mysite.com</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="Terms & Conditions.html">Terms & Conditions</a>
+            <a href="Privacy Policy.html">Privacy Policy</a>
+            <a href="Accessibility Statement.html">Accessibility Statement</a>
+            <a href="Refund Policy.html">Refund Policy</a>
+        </div>
+
+        <div class="footer-copy">
+            © 2035 by Forza Harmonia. Powered and<br>
+            secured by Wix
+        </div>
+    </footer>
+</body>
+</html>

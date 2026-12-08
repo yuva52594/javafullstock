@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programs - Music School</title>
+
+    <style>
+        * {margin: 0; padding: 0; box-sizing: border-box;}
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5f8;
+            color: #111;
+        }
+
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            z-index: 10;
+        }
+
+        .logo {
+            position: absolute;
+            top: 15px;
+            left: 25px;
+            color: white;
+            font-size: 55px;
+            font-weight: bold;
+        }
+
+        .menu {position: absolute; top: 25px; right: 25px;}
+
+        .menu a {
+            display: inline-block;
+            background: white;
+            color: #111;
+            padding: 7px 10px;
+            margin-left: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .hero {
+            height: 100vh;
+            min-height: 650px;
+            position: relative;
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.35),
+                    rgba(0, 0, 0, 0.35)
+                ),
+                url("https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=2000&q=90");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-title {
+            position: absolute;
+            left: 25px;
+            bottom: -5px;
+            color: white;
+            font-size: 88px;
+            line-height: 0.82;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .hero-description {
+            position: absolute;
+            right: 30px;
+            bottom: 5px;
+            width: 230px;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.1;
+            text-align: left;
+        }
+
+        .programs {
+            min-height: 100vh;
+            background: #f3f4f7;
+            padding: 85px 25px 70px;
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            align-items: start;
+        }
+
+        .program-card {text-align: center;}
+
+        .program-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .plan-button {text-align: center; margin-top: 40px;}
+
+        .plan-button a {
+            display: inline-block;
+            background: #252a2e;
+            color: white;
+            padding: 14px 18px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .footer {
+            width: 100%;
+            min-height: 225px;
+            background-color: #f5f12f;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 40px 25px;
+            color: #151923;
+            position: relative;
+        }
+
+        .footer-logo {font-size: 90px; font-weight: bold; line-height: 1;}
+
+        .footer-contact {font-size: 15px; line-height: 1.3;}
+
+        .footer-contact p {margin-bottom: 18px;}
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: auto auto;
+            gap: 18px 45px;
+            font-size: 15px;
+        }
+
+        .footer-links a {color: #151923;}
+
+        .footer-copy {
+            position: absolute;
+            right: 25px;
+            bottom: 15px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .menu {
+                top: 85px;
+                left: 15px;
+                right: 15px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .menu a {margin-left: 0;}
+
+            .hero-title {font-size: 58px;}
+
+            .hero-description {right: 20px; bottom: 85px; width: 200px;}
+
+            .program-grid {grid-template-columns: 1fr; gap: 40px;}
+
+            .program-card img {height: 300px;}
+
+            .footer {flex-direction: column; gap: 30px; padding-bottom: 70px;}
+
+            .footer-links {grid-template-columns: auto auto; gap: 15px;}
+
+            .footer-copy {left: 25px; right: 25px; bottom: 15px;}
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">
+            fh.
+        </div>
+
+        <nav class="menu">
+            <a href="about.html">ABOUT</a>
+            <a href="programs.html">PROGRAMS</a>
+            <a href="pricing.html">PLANS & PRICING</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 class="hero-title">
+            Your Stage<br>
+            Awaits
+        </h1>
+
+        <p class="hero-description">
+            Dive into our diverse range of music
+            programs tailored to your aspirations.
+        </p>
+    </section>
+
+    <section class="programs">
+        <div class="program-grid">
+            <div class="program-card">
+                <img
+                    src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=900&q=85"
+                    alt="Musician playing drums"
+                >
+
+                <h2>ONE-ON-ONE ARTISTRY</h2>
+
+                <p>
+                    Receive completely personalized
+                    instruction focused on your specific
+                    goals. These sessions are perfect for
+                    accelerated growth, detailed feedback,
+                    and mastering the nuances of your
+                    chosen instrument.
+                </p>
+            </div>
+
+            <div class="program-card">
+                <img
+                    src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=900&q=85"
+                    alt="Musician playing guitar"
+                >
+
+                <h2>GROUP CLASSES</h2>
+
+                <p>
+                    Learn and grow alongside your peers
+                    in a fun, dynamic, and supportive
+                    group environment. These classes
+                    focus on ensemble playing,
+                    collaborative songwriting, and
+                    shared musical discovery.
+                </p>
+            </div>
+
+            <div class="program-card">
+                <img
+                    src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=900&q=85"
+                    alt="Special music workshop"
+                >
+
+                <h2>SPECIAL WORKSHOPS</h2>
+
+                <p>
+                    Deepen Your Craft Text: Throughout the year, we host
+                    intensive workshops on specialized topics like music
+                    theory for songwriters, advanced production techniques,
+                    and performance anxiety. These are open to students
+                    and the public.
+                </p>
+            </div>
+        </div>
+
+        <div class="plan-button">
+            <a href="plans.html">Choose Your Plan</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-logo">
+            fh.
+        </div>
+
+        <div class="footer-contact">
+            <p>
+                500 Terry Francine St,<br>
+                San Francisco, CA 94158
+            </p>
+
+            <p>123-456-7890</p>
+            <p>info@mysite.com</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="Terms & Conditions.html">Terms & Conditions</a>
+            <a href="Privacy Policy.html">Privacy Policy</a>
+            <a href="Accessibility Statement.html">Accessibility Statement</a>
+            <a href="Refund Policy.html">Refund Policy</a>
+        </div>
+
+        <div class="footer-copy">
+            © 2035 by Forza Harmonia. Powered and<br>
+            secured by Wix
+        </div>
+    </footer>
+</body>
+</html>

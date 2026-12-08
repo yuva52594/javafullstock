@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact - Music School</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .contact-page {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .logo {
+            position: absolute;
+            top: 15px;
+            left: 25px;
+            color: white;
+            font-size: 55px;
+            font-weight: bold;
+        }
+
+        .menu {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+        }
+
+        .menu a {
+            display: inline-block;
+            padding: 7px 10px;
+            margin-left: 5px;
+            background: white;
+            color: black;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .left-side {
+            width: 50%;
+            height: 100vh;
+            position: relative;
+
+            background-image: url("https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1200&q=85");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .left-title {
+            position: absolute;
+            bottom: 0;
+            left: 25px;
+            color: white;
+            font-size: 85px;
+            line-height: 0.9;
+        }
+
+        .right-side {
+            width: 50%;
+            min-height: 100vh;
+            padding: 35px 9%;
+            background-color: #ef55f4;
+        }
+
+        .intro {
+            width: 300px;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.1;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 24px;
+        }
+
+        .form-group {
+            width: 100%;
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #222;
+            background: transparent;
+            font-size: 14px;
+        }
+
+        input {
+            height: 35px;
+        }
+
+        textarea {
+            height: 92px;
+            resize: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 39px;
+            border: none;
+            background: #252a2e;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .footer {
+            display: flex;
+            position: relative;
+            min-height: 225px;
+            padding: 35px 25px;
+            background: #fff01f;
+        }
+
+        .footer-logo {
+            width: 30%;
+            color: #20252a;
+            font-size: 90px;
+            font-weight: bold;
+            line-height: 0.8;
+        }
+
+        .footer-info {
+            width: 35%;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .footer-info p {
+            margin-bottom: 18px;
+        }
+
+        .footer-links {
+            display: grid;
+            width: 35%;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 35px;
+            align-content: start;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .footer-links a {
+            color: #20252a;
+        }
+
+        .copyright {
+            position: absolute;
+            right: 25px;
+            bottom: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.1;
+        }
+
+        /* Mobile screen design */
+
+        @media screen and (max-width: 700px) {
+
+            .contact-page {
+                flex-direction: column;
+            }
+
+            .left-side,
+            .right-side {
+                width: 100%;
+            }
+
+            .left-side {
+                height: 70vh;
+            }
+
+            .right-side {
+                min-height: 700px;
+            }
+
+            .left-title {
+                font-size: 55px;
+            }
+
+            .menu {
+                right: 10px;
+            }
+
+            .menu a {
+                padding: 5px;
+                font-size: 11px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .footer {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .footer-logo,
+            .footer-info,
+            .footer-links {
+                width: 100%;
+            }
+
+            .copyright {
+                position: static;
+                margin-top: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="contact-page">
+
+        <div class="logo">
+            fh.
+        </div>
+
+        <nav class="menu">
+            <a href="about.html">ABOUT</a>
+            <a href="index.html">PROGRAMS</a>
+            <a href="pricing.html">PLANS & PRICING</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+
+        <div class="left-side">
+
+            <h1 class="left-title">
+                Start the<br>
+                Conversation
+            </h1>
+
+        </div>
+
+        <div class="right-side">
+
+            <p class="intro">
+                We're here to answer your questions
+                and get you started on your musical path.
+            </p>
+
+            <form>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>First name *</label>
+                        <input type="text">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Last name *</label>
+                        <input type="text">
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label>Instrument of Interest</label>
+                    <input type="text">
+                </div>
+
+                <div class="form-group">
+                    <label>Your Message</label>
+                    <textarea></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Send Inquiry
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <footer class="footer">
+
+        <div class="footer-logo">
+            fh.
+        </div>
+
+        <div class="footer-info">
+
+            <p>
+                500 Terry Francine St,<br>
+                San Francisco, CA 94158
+            </p>
+
+            <p>123-456-7890</p>
+
+            <p>info@mysite.com</p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="Terms & Conditions.html">Terms & Conditions</a>
+
+            <a href="Privacy Policy.html">Privacy Policy</a>
+
+            <a href="Accessibility Statement.html">Accessibility Statement</a>
+
+            <a href="Refund Policy.html">Refund Policy</a>
+
+        </div>
+
+        <div class="copyright">
+            © 2035 by Forza Harmonia.
+            Powered and<br>
+            secured by Wix
+        </div>
+
+    </footer>
+
+</body>
+</html>

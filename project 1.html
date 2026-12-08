@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music School</title>
+
+    <style>
+        * { margin: 0; padding: 0;box-sizing: border-box; }
+
+        body { font-family: Arial, sans-serif; background: white;  }
+       
+        .hero { height: 100vh; position: relative; display: flex; overflow: hidden;}
+       
+        .logo {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            color: white;
+            font-size: 45px;
+            font-weight: bold;
+            z-index: 10;
+        }
+        .menu { position: absolute; top: 25px; right: 25px; z-index: 10;  }
+
+        .menu a {
+            color: black;
+            background: white;
+            text-decoration: none;
+            padding: 7px 10px;
+            margin-left: 5px;
+            font-size: 14px;
+            font-weight: bold; 
+        }
+        .left {
+            width: 50%;
+            height: 100%;
+            background-image: url(
+                "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b"
+            );
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .right {
+            width: 50%;
+            height: 100%;
+            background-image: url(
+                "https://images.unsplash.com/photo-1516280440614-37939bbacd81"
+            );
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .left::after,
+        .right::after {content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.15);}
+        .main-text {position: absolute; bottom: 45px; left: 30px; color: white; z-index: 5;}
+
+        .main-text h1 {font-size: 65px; line-height: 0.95; margin-bottom: 20px;}
+
+        .main-text p { font-size: 16px;max-width: 350px;line-height: 1.4; }
+        
+        .right-text {
+            position: absolute;
+            bottom: 35px;
+            right: 30px;
+            color: white;
+            z-index: 5;
+            text-align: right;
+            font-size: 15px;
+            font-weight: bold;
+        }
+        .about{ font-size: 10px; }
+       
+        .para{font-size: 30px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif ;
+        }
+        
+.more-section {background: #f1f3f7;padding: 55px 25px 70px;color: #202429;}
+
+.more-section h3 {font-size: 14px;font-weight: normal; margin-bottom: 18px;}
+
+.more-section p {font-size: 48px; font-weight: bold; line-height: 1.02; margin-bottom: 25px;}
+
+.about-button {
+    display: inline-block;
+    background: #202429;
+    color: white;
+    padding: 15px 18px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.about-button:hover {background: #f5f12f;color: #202429;}
+
+@media (max-width: 700px) {
+    .more-section p { font-size: 30px; line-height: 1.1;}
+}
+
+.voice-section {
+    width: 100%;
+    min-height: 300px;
+    background-color: #f1f3f7;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.voice-section h2 {font-size: 48px; font-weight: bold; color: #202429; margin-bottom: 15px;}
+
+.voice-section p {font-size: 16px;line-height: 1.2;color: #202429;}
+
+@media (max-width: 600px) {
+    .voice-section h2 {font-size: 36px;}
+    .voice-section p { font-size: 14px; }
+}
+
+.music-photos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 40px 25px;
+    background: #f1f3f7;
+    text-align: center;
+}
+
+.music-card img {width: 100%;height: 320px;object-fit: cover;}
+
+.music-card h3 {font-size: 15px; margin: 15px 0 10px;}
+
+.music-card p {font-size: 15px;line-height: 1.3;font-weight: bold;}
+
+@media (max-width: 700px) {
+    .music-photos {grid-template-columns: repeat(2, 1fr);}
+}
+
+.learning-section {
+    width: 100%;
+    min-height: 650px;
+    display: flex;
+    background: #f1f3f7;
+}
+
+.learning-image {width: 50%; min-height: 650px;}
+
+.learning-image img {width: 100%; height: 100%; object-fit: cover;}
+
+.learning-content {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    color: #202429;
+}
+
+.learning-content h4 {font-size: 14px; margin-bottom: 35px;}
+
+.learning-content h2 {font-size: 48px; line-height: 1; margin-bottom: 15px;}
+
+.learning-content p {
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 700px) {
+    .learning-section {flex-direction: column;}
+
+    .learning-image,
+    .learning-content {width: 100%;}
+
+    .learning-image {min-height: 450px;}
+
+    .learning-content {min-height: 600px;}
+
+    .learning-content h2 {font-size: 36px;}
+}
+
+.testimonial-section {
+    width: 100%;
+    min-height: 650px;
+    display: flex;
+    background: #f1f3f7;
+}
+
+.testimonial-image {width: 50%; height: 650px;}
+
+.testimonial-image img {width: 100%; height: 100%; object-fit: cover;}
+
+.testimonial-text {
+    width: 50%;
+    min-height: 650px;
+    padding: 80px 70px;
+    color: #202429;
+
+    background-image:
+        linear-gradient(rgba(241,243,247,0.85), rgba(241,243,247,0.85)),
+        url("music 2.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.testimonial-text h3 {font-size: 15px; margin-bottom: 35px;}
+
+.testimonial {margin-bottom: 30px;}
+
+.testimonial p {
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.25;
+    max-width: 380px;
+}
+
+.testimonial .name {margin-top: 8px;}
+
+@media (max-width: 700px) {
+    .testimonial-section {flex-direction: column;}
+
+    .testimonial-image,
+    .testimonial-text {width: 100%;}
+
+    .testimonial-image {height: 450px;}
+
+    .testimonial-text {min-height: 600px; padding: 50px 30px;}
+}
+
+
+.guidance-section {
+    width: 100%;
+    min-height: 700px;
+    background: #fff01f;
+    padding: 20px 25px 80px;
+    color: #151923;
+}
+
+.guidance-title {
+    font-size: 115px;
+    line-height: 0.88;
+    font-weight: bold;
+    margin-bottom: 80px;
+}
+
+.guidance-content {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 42px;
+}
+
+.guidance-image {width: 260px; height: 390px;}
+
+.guidance-image img {width: 100%; height: 100%; object-fit: cover;}
+
+.guidance-text {width: 260px; padding-top: 5px;}
+
+.guidance-text p {
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.15;
+    margin-bottom: 35px;
+}
+
+.team-button {
+    display: inline-block;
+    padding: 13px 25px;
+    border: 1px solid #151923;
+    color: #151923;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.team-button:hover {background: #151923; color: white;}
+
+@media (max-width: 700px) {
+
+    .guidance-title {font-size: 65px;}
+
+    .guidance-content {flex-direction: column; align-items: center;}
+
+    .guidance-image,
+    .guidance-text {width: 90%;}
+
+    .guidance-image {height: 450px;}
+}
+
+.footer {
+    width: 100%;
+    min-height: 280px;
+    background: #fff01f;
+    color: #151923;
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    padding: 55px 25px 30px;
+}
+
+.footer-logo {font-size: 95px; font-weight: bold; line-height: 0.8;}
+
+.footer-contact {font-size: 14px; font-weight: bold; line-height: 1.2;}
+
+.footer-contact p {margin: 0 0 28px;}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: 150px 120px;
+    column-gap: 25px;
+    row-gap: 22px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.footer-links a {color: #151923;}
+
+.footer-copy {
+    position: absolute;
+    right: 25px;
+    bottom: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.2;
+    width: 265px;
+}
+
+@media (max-width: 700px) {
+
+    .footer {flex-direction: column; gap: 40px; min-height: 650px;}
+
+    .footer-links {grid-template-columns: 150px 120px;}
+
+    .footer-copy {left: 25px; right: auto; bottom: 30px;}
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="hero">
+        <div class="logo">
+            fh.
+        </div>
+        <div class="menu">
+            <a href="about.html">ABOUT</a>
+            <a href="index.html">PROGRAM</a>
+            <a href="pricing.html">PLANS & PRICING</a>
+            <a href="contact.html">CONTACT</a>
+        </div>
+        <div class="left">
+
+            <div class="main-text">
+                <h1>
+                    Forge Your<br>
+                    Sound
+                </h1>
+
+                <p>
+                    Discover your musical voice and
+                    turn your passion into creativity.
+                </p>
+            </div>
+
+        </div>
+        <div class="right">
+
+            <div class="right-text">
+                Discover your musical voice at
+                Forza Harmonia,<br>
+                where creativity meets craft 
+            </div>
+
+        </div>
+
+    </div>
+
+<section class="more-section">
+
+    <h3>MORE THAN NOTES ON THE PAGE</h3>
+
+    <p>
+        We believe music is a language of emotion and individuality.
+        Harmonia Forge was founded not just to teach theory and
+        technique, but to nurture the artist within. We provide a
+        supportive space where students of all levels can experiment,
+        collaborate, and forge their own path in music.
+    </p>
+
+    <a href="about.html" class="about-button">
+        About Our School
+    </a>
+
+</section>
+
+<section class="voice-section">
+
+    <h2>Find Your Voice</h2>
+
+    <p>
+        From classical strings to modern production,<br>
+        our programs are designed to inspire
+    </p>
+
+</section>
+   
+<section class="music-photos">
+
+    <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=700&q=80"
+             alt="Guitar and Bass">
+        <h3>GUITAR & BASS</h3>
+        <p>Master chords, riffs, and solos in acoustic or electric styles.</p>
+    </div>
+
+    <div class="music-card">
+        <img src="download (1).jpg"
+             alt="Drums and Percussion">
+        <h3>DRUMS & PERCUSSION</h3>
+        <p>Drive the rhythm and explore the heart of every genre.</p>
+    </div>
+
+    <div class="music-card">
+        <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=80"
+             alt="Vocals and Songwriting">
+        <h3>VOCALS & SONGWRITING</h3>
+        <p>Unleash your voice and learn to craft compelling original music.</p>
+    </div>
+
+    <div class="music-card">
+        <img src="music.jpg" alt="Music Production">
+        <h3>MUSIC PRODUCTION</h3>
+        <p>Learn to record, mix, and produce your tracks with industry-standard software.</p>
+    </div>
+
+</section>
+
+<section class="learning-section">
+
+    <div class="learning-image">
+        <img src="music.jpg" alt="Students learning music">
+    </div>
+
+    <div class="learning-content">
+
+        <h4>THE ART OF LEARNING</h4>
+
+        <h2>Creative Freedom</h2>
+        <p>
+            We encourage improvisation and<br>
+            composition from day one.
+        </p>
+
+        <h2>Expert Mentors</h2>
+        <p>
+            Learn from passionate, active musicians<br>
+            dedicated to your growth.
+        </p>
+
+        <h2>Community Vibe</h2>
+        <p>
+            Join a vibrant community of fellow music<br>
+            lovers through jams and showcases.
+        </p>
+
+    </div>
+
+</section>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<section class="testimonial-section">
+
+    <div class="testimonial-image">
+        <img src="images.jpg" alt="Music student">
+    </div>
+
+    <div class="testimonial-text">
+
+        <h3>HARMONY IN THEIR WORDS</h3>
+
+        <div class="testimonial">
+            <p>
+                "Forza Harmonia helped me find my confidence
+                as a songwriter. The instructors are incredibly
+                supportive."
+            </p>
+            <p class="name">Aléna Dubois</p>
+        </div>
+
+        <div class="testimonial">
+            <p>
+                "I never thought I'd learn piano as an adult,
+                but the process has been so fun and rewarding.
+                It's the highlight of my week."
+            </p>
+            <p class="name">Marco Vettori</p>
+        </div>
+
+        <div class="testimonial">
+            <p>
+                "The group classes have a fantastic energy.
+                I've met so many great people and my skills
+                have improved dramatically."
+            </p>
+            <p class="name">Lin Jensen</p>
+        </div>
+
+    </div>
+
+</section>
+<br>
+<br>
+<br>
+<br>
+
+<section class="guidance-section">
+
+    <h1 class="guidance-title">
+        Guidance from<br>
+        the Masters
+    </h1>
+
+    <div class="guidance-content">
+
+        <div class="guidance-image">
+            <img src="music 4.jpg" alt="Our Instructors">
+        </div>
+
+        <div class="guidance-text">
+
+            <p>
+                Our instructors are more than teachers;
+                they are mentors, collaborators, and active
+                professionals in the music industry. They
+                bring a wealth of real-world experience and
+                a passion for education to every lesson.
+            </p>
+
+            <a href="#" class="team-button">
+                Meet the Team
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer class="footer">
+
+    <div class="footer-logo">
+        fh.
+    </div>
+
+    <div class="footer-contact">
+
+        <p>
+            500 Terry Francine St,<br>
+            San Francisco, CA 94158
+        </p>
+
+        <p>123-456-7890</p>
+
+        <p>info@mysite.com</p>
+
+    </div>
+
+    <div class="footer-links">
+
+        <a href="Terms & Conditions.html">Terms & Conditions</a>
+        <a href="Privacy Policy.html">Privacy Policy</a>
+
+        <a href="Accessibility Statement.html">Accessibility Statement</a>
+        <a href="Refund Policy.html">Refund Policy</a>
+
+    </div>
+
+    <div class="footer-copy">
+        © 2035 by Forza Harmonia. Powered and<br>
+        secured by Wix
+    </div>
+
+</footer>
+
+  
+</body>
+</html>
